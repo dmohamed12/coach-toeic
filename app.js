@@ -72,26 +72,38 @@ function buildCategory(c, n = 8) {
 function buildMistakes() { const last = lastResult(); return groupPassages(shuffle(QS.filter(q => last[q.id] === false))); }
 
 // ---------- Audio (écoute) ----------
+// Chaque question d'écoute a un enregistrement audio/<id>.mp3 (voix neuronales, accents US et UK).
+// Si le fichier ne se charge pas, on se rabat sur la synthèse vocale (Claude, puis navigateur).
 let tts = null;
 if (window.claude && typeof window.claude.use === 'function') window.claude.use('tts').then(t => { tts = t; }).catch(() => {});
 const synth = window.speechSynthesis;
-function audioAvailable() { return !!(tts || synth); }
-function speakQuestion(q) {
+const player = new Audio();
+player.preload = 'auto';
+function audioAvailable() { return true; }
+function preloadAudio(q) { if (q && q.l) { const a = new Audio(); a.preload = 'auto'; a.src = `audio/${q.id}.mp3`; } }
+function speakFallback(q) {
   const lines = [q.q, ...q.o.map((o, i) => LETTERS[i] + '. ' + o)];
   if (tts) return tts.speak(lines.map(text => ({ text, language: 'en' }))).catch(() => {});
   if (synth) {
     synth.cancel();
-    const voice = synth.getVoices().find(v => /^en[-_](US|GB)/i.test(v.lang));
+    const voices = synth.getVoices().filter(v => /^en[-_](US|GB)/i.test(v.lang));
+    const voice = voices.find(v => /natural|neural|google|samantha|daniel/i.test(v.name)) || voices[0];
     lines.forEach(text => { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (voice) u.voice = voice; u.rate = 0.92; synth.speak(u); });
-  }
+  } else { S.showText = true; renderQuestion(); }
 }
-function stopAudio() { try { if (tts) tts.stop(); if (synth) synth.cancel(); } catch (e) {} }
+function speakQuestion(q) {
+  stopAudio();
+  player.src = `audio/${q.id}.mp3`;
+  player.onerror = () => speakFallback(q);
+  player.play().catch(() => speakFallback(q));
+}
+function stopAudio() { try { player.pause(); player.onerror = null; if (tts) tts.stop(); if (synth) synth.cancel(); } catch (e) {} }
 
 // ---------- Session de quiz ----------
 let S = null;
 function startSession(qs, title) {
   if (!qs.length) return home();
-  S = { title, qs: qs.map(q => ({ q, order: shuffle(q.o.map((_, i) => i)) })), i: 0, answered: null, results: [], showText: false };
+  S = { title, qs: qs.map(q => ({ q, order: q.l ? q.o.map((_, i) => i) : shuffle(q.o.map((_, i) => i)) })), i: 0, answered: null, results: [], showText: false };
   renderQuestion();
   window.scrollTo(0, 0);
 }
@@ -114,7 +126,7 @@ function renderQuestion() {
     fb = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Bonne réponse' : 'Pas tout à fait : la bonne réponse était ' + good}</b>${esc(q.e)}</div>
       <div class="row" style="margin-top:16px"><button id="next">${S.i + 1 < S.qs.length ? 'Question suivante' : 'Voir mes résultats'}</button><span class="note">ou touche Entrée</span></div>`;
   }
-  const listen = q.l ? `<div class="listen">${audioAvailable() ? `<button id="play">Écouter</button>${hideText ? '<button class="ghost" id="show">Afficher le texte</button>' : ''}<span class="note">Écoute la question puis les réponses A, B et C.</span>` : '<span class="note">Audio indisponible dans ce navigateur : lis la question et les réponses.</span>'}</div>` : '';
+  const listen = q.l ? `<div class="listen">${audioAvailable() ? `<button id="play">Écouter</button>${hideText ? '<button class="ghost" id="show">Afficher le texte</button>' : ''}<span class="note">Écoute la question puis les réponses A, B et C. Tu peux réécouter autant que tu veux.</span>` : '<span class="note">Audio indisponible dans ce navigateur : lis la question et les réponses.</span>'}</div>` : '';
   $('#main').innerHTML = `<div class="card">
     <div class="qhead"><span class="chip">${esc(cat.group)} · ${esc(cat.label)}</span><span class="note">${S.results.filter(r => r.ok).length} bonne(s) réponse(s)</span></div>
     <div class="prog"><i style="width:${(S.i / S.qs.length) * 100}%"></i></div>
@@ -123,6 +135,7 @@ function renderQuestion() {
     <p class="qtext">${hideText ? 'Écoute la question.' : esc(q.q)}</p>
     <div class="opts">${opts}</div>${fb}</div>`;
   if (S.answered !== null) $('#next').focus();
+  else { preloadAudio(q); preloadAudio(S.qs[S.i + 1]?.q); }
 }
 
 function answer(oi) {
