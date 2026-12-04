@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach TOEIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: encourageant et net, comme un bon prof particulier.
+   IDEA: la feuille de réponses du TOEIC, avec ses bulles A B C D à noircir.
+   PICTURE: la question en cours et ses bulles ; à l'accueil, la carte "travaille ça" et les barres par compétence.
+   COLOUR and TYPE: bandeau bleu cobalt, papier blanc, encre bleu nuit, rouge crayon pour les erreurs ; Archivo + Inter.
+   LAYOUT: une colonne calme, bandeau plein écran en haut, contenu jusqu'à 920px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f5fb,#0b0f2a);--paper:light-dark(#ffffff,#151a3d);--ink:light-dark(#121633,#e9ecff);
+  --muted:light-dark(#585e80,#a5abd3);--line:light-dark(#dfe2f0,#2a3166);
+  --cobalt:#1f3fd1;--cobalt-ink:#ffffff;--cobalt-soft:light-dark(#e6eafd,#1d2660);
+  --ok:light-dark(#0f7a4a,#4fd08f);--ok-soft:light-dark(#e2f5ec,#123a2a);
+  --bad:light-dark(#d23a2f,#ff7a6e);--bad-soft:light-dark(#fde8e6,#43191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}
+h2{font-size:24px;font-weight:800}
+h3{font-size:18px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{background:var(--cobalt);color:var(--cobalt-ink)}
+.top .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center}
+.brand i{display:inline-flex;gap:3px}.brand i b{width:12px;height:12px;border-radius:50%;border:2px solid #fff}
+.brand i b:nth-child(2){background:#fff}
+.lead{max-width:60ch;opacity:.92;margin:10px 0 0}
+button,.btn{font:600 16px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--cobalt);background:var(--cobalt);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+button.ghost{background:transparent;color:var(--cobalt)}
+.top button{background:#fff;color:var(--cobalt);border-color:#fff}
+.top button.ghost{background:transparent;color:#fff}
+.top .reco button{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.top .reco button.ghost{background:transparent;color:var(--cobalt)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.reco{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:24px;box-shadow:0 12px 40px rgba(5,12,60,.25)}
+.reco .tag{font-size:14px;color:var(--muted)}
+.reco h2{margin:6px 0 8px;font-size:clamp(24px,3.6vw,32px)}
+.reco p{margin:0 0 16px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.kpi{border-top:2px solid rgba(255,255,255,.4);padding-top:8px}
+.kpi b{display:block;font:800 clamp(24px,4vw,34px)/1 Archivo,sans-serif}
+.kpi span{font-size:14px;opacity:.85}
+.cats{display:grid;gap:4px;margin-top:14px}
+.cat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 4.5em auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cat small{display:block;color:var(--muted);font-size:13px}
+.meter{height:12px;border-radius:6px;background:var(--cobalt-soft);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px;background:var(--ok)}
+.meter i.mid{background:#e0a100}.meter i.low{background:var(--bad)}
+.pct{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat button{min-height:40px;padding:0 14px;font-size:14px}
+.muted{color:var(--muted)}
+.hide{display:none!important}
+/* Quiz */
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{display:inline-block;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--cobalt-soft);color:var(--ink)}
+.prog{height:6px;background:var(--cobalt-soft);border-radius:3px;margin-bottom:22px}.prog i{display:block;height:100%;background:var(--cobalt);border-radius:3px;transition:width .3s}
+.passage{white-space:pre-line;background:var(--bg);border-left:4px solid var(--cobalt);padding:14px 18px;border-radius:0 12px 12px 0;margin-bottom:18px;font-size:15px;max-height:340px;overflow:auto}
+.qtext{font-size:clamp(19px,2.6vw,23px);font-weight:600;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:54px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:400 17px/1.35 Inter,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--cobalt)}
+.opt .bub{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--cobalt);display:grid;place-items:center;font:800 15px Archivo,sans-serif;color:var(--cobalt)}
+.opt:disabled{opacity:1;cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:18px;padding:16px 18px;border-radius:14px}
+.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}
+.fb b{display:block;margin-bottom:4px}
+.listen{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.note{font-size:14px;color:var(--muted)}
+.res-score{font:800 clamp(48px,9vw,80px)/1 Archivo,sans-serif;color:var(--cobalt)}
+.revlist{display:grid;gap:12px;margin-top:16px}
+.rev{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rev p{margin:6px 0}
+.confirm{background:var(--bad-soft);border-radius:12px;padding:12px 14px}
+footer{padding:24px max(5vw,16px);color:var(--muted);font-size:14px}
+@media(max-width:600px){
+  .cat{grid-template-columns:minmax(0,1fr) auto auto;row-gap:8px;gap:10px}
+  .cat .meter{grid-column:1/-1;grid-row:2}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top band">
+    <div class="wrap">
+      <div class="bar">
+        <div class="brand"><i><b></b><b></b><b></b><b></b></i>Coach TOEIC</div>
+        <div class="row" id="topnav"></div>
+      </div>
+      <div id="hero"><h1>Entraîne-toi là où tu perds des points</h1><p class="lead">Chargement…</p></div>
+    </div>
+  </header>
+  <main class="band"><div class="wrap" id="main"></div></main>
+  <footer><div class="wrap" id="foot">Questions d'entraînement rédigées dans le style du TOEIC (Parties 2, 5 et 7). Ta progression est enregistrée dans ce navigateur uniquement.</div></footer>
+</div>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
