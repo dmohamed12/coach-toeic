@@ -6,15 +6,18 @@
 # Prérequis : pip install kokoro-onnx soundfile numpy ; ffmpeg ; node (pour lire questions.js).
 # Modèles : https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 (kokoro-v1.0.onnx, voices-v1.0.bin)
 # Usage : python outils/generer_audio.py questions.js audio kokoro-v1.0.onnx voices-v1.0.bin [ids...]
-import json, sys, os, subprocess
+import json, sys, os, re, subprocess
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
 src, out, model, voices = sys.argv[1:5]
 only = set(sys.argv[5:])
-dump = subprocess.run(['node', '-e', 'global.window={};require(process.argv[1]);'
+# Charge questions.js puis les lots suivants (questions2.js, ...) du même dossier.
+files = [os.path.abspath(src)] + sorted(os.path.join(os.path.dirname(os.path.abspath(src)), f)
+         for f in os.listdir(os.path.dirname(os.path.abspath(src))) if re.fullmatch(r'questions\d+\.js', f))
+dump = subprocess.run(['node', '-e', 'global.window={};process.argv.slice(1).forEach(f=>require(f));'
                        'console.log(JSON.stringify({q:window.TOEIC_QUESTIONS,p:window.TOEIC_PASSAGES}))',
-                       os.path.abspath(src)], capture_output=True, text=True, check=True).stdout
+                       *files], capture_output=True, text=True, check=True).stdout
 data = json.loads(dump)
 k = Kokoro(model, voices)
 SR = 24000
