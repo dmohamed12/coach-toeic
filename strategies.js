@@ -37,7 +37,10 @@ window.TOEIC_PARTS = {
          "Si ce sont des mots différents (submit, admit, commit...), c'est du vocabulaire : lis la phrase en entier.",
          "Vise 20 secondes par question, et 10 minutes au maximum pour toute la partie. Le temps gagné ici sert à la Partie 7.",
          "Les points qui reviennent le plus : la nature des mots (nom, adjectif, adverbe), les temps et le passif, les prépositions, les pronoms et les connecteurs. Travaille d'abord ceux que le site marque en rouge.",
-         "Tu hésites ? Élimine, choisis et passe. Ne dépasse jamais 30 secondes sur une question."
+         "Tu hésites ? Élimine, choisis et passe. Ne dépasse jamais 30 secondes sur une question.",
+         "Fiche nature des mots. Suffixes de NOM : -tion, -sion, -ment, -ness, -ity, -ance, -ence, -al, -er, -or. Suffixes d'ADJECTIF : -ive, -ful, -able, -ible, -ous, -ic, -al. ADVERBE : -ly. VERBE : -ize, -ify, -en.",
+         "Fiche place dans la phrase : a, the, your, his... + (adjectif) + NOM ; be, seem, become + ADJECTIF ; very, highly, extremely + ADJECTIF ; verbe + ADVERBE (ou adverbe entre be/have et le participe) ; will, must, to + VERBE ; préposition + NOM ou -ING.",
+         "Sentiments : -ED pour la personne qui ressent (interested, pleased), -ING pour la chose qui provoque (interesting, pleasing)."
        ] },
   6: { section: "reading", name: "Textes à compléter", exam: 16,
        what: "4 textes avec 4 blancs chacun, dont une phrase entière à insérer.",
@@ -55,6 +58,8 @@ window.TOEIC_PARTS = {
          "Questions « NOT true / NOT mentioned » : vérifie chaque option dans le texte. Celle que tu ne trouves pas est la réponse.",
          "« What does X mean when he writes... » : relis la phrase d'avant et d'après, c'est le contexte qui donne le sens.",
          "Gestion du temps : fais d'abord les documents simples (messages, annonces) et garde les doubles et triples textes pour la fin.",
+         "Questions de déduction (suggested, inferred, most likely) : la réponse n'est pas écrite mot pour mot. Trouve le passage, puis choisis l'option qui en est la conséquence logique.",
+         "Phrases négatives : « The NT-300 does not have the number pad » permet de déduire que l'autre modèle en a un. Lis bien les négations.",
          "Ne laisse jamais de case vide : une mauvaise réponse ne fait pas perdre de points."
        ] }
 };
