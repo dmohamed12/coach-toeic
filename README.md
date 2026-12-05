@@ -2,7 +2,8 @@
 
 Site statique (HTML + JavaScript, sans serveur) pour s'entraîner au TOEIC et savoir quoi travailler en priorité.
 
-- `questions.js` : banque de questions (Parties 2, 5 et 7), catégories et conseils. Pour ajouter une question, copie une ligne et donne-lui un `id` unique.
+- `questions.js` : banque de questions (Parties 2 à 7), catégories, textes et scripts audio.
+- `strategies.js` : stratégies par partie, lecture du score d'après les descripteurs ETS, programme de la semaine. Pour ajouter une question, copie une ligne et donne-lui un `id` unique.
 - `app.js` : quiz, suivi des erreurs (localStorage) et recommandations.
 - `index.html` : page et styles.
 
