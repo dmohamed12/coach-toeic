@@ -84,11 +84,38 @@ button:disabled{opacity:.45;cursor:default}
 .rev{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .rev p{margin:6px 0}
 .confirm{background:var(--bad-soft);border-radius:12px;padding:12px 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.top .tab{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:40px;padding:0 14px;font-size:15px}
+.top .tab.on{background:#fff;color:var(--cobalt);border-color:#fff}
+.dim{opacity:.75;font-weight:400}
+.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:22px}
+.scores #editbox{grid-column:1/-1}
+.sbar .track{position:relative;height:12px;border-radius:6px;background:rgba(255,255,255,.22);margin-top:8px}
+.sbar .track i{display:block;height:100%;border-radius:6px;background:#fff}
+.sbar .track em{position:absolute;top:-5px;width:3px;height:22px;background:#ffcf33;border-radius:2px}
+.edit{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:rgba(255,255,255,.12);padding:14px;border-radius:14px}
+.edit label{display:grid;gap:4px;font-size:14px}
+.edit input{font:16px Inter,sans-serif;width:8em;min-height:44px;padding:0 10px;border-radius:10px;border:0}
+.reco .key{background:var(--cobalt-soft);padding:12px 14px;border-radius:12px}
+h2{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.lvl p{margin:8px 0}
+.lvl a,.muted a{color:var(--cobalt)}
+.week{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.week li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.week li:last-child{border:0}
+.part{margin-bottom:18px}
+.badge{flex:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:#ffcf33;color:#121633}
+.strat{margin:8px 0 18px;padding-left:1.3em;display:grid;gap:8px}
+.tipline{font-size:15px;background:var(--cobalt-soft);padding:10px 14px;border-radius:12px;margin:0 0 16px}
+.script{margin:0 0 16px;font-size:15px}.script summary{cursor:pointer;color:var(--cobalt);font-weight:600;min-height:32px}
+.script p{margin:6px 0}
 footer{padding:24px max(5vw,16px);color:var(--muted);font-size:14px}
 @media(max-width:600px){
   .cat{grid-template-columns:minmax(0,1fr) auto auto;row-gap:8px;gap:10px}
   .cat .meter{grid-column:1/-1;grid-row:2}
-  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .scores,.grid2{grid-template-columns:minmax(0,1fr)}
+  .week li{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
@@ -101,13 +128,14 @@ footer{padding:24px max(5vw,16px);color:var(--muted);font-size:14px}
         <div class="brand"><i><b></b><b></b><b></b><b></b></i>Coach TOEIC</div>
         <div class="row" id="topnav"></div>
       </div>
-      <div id="hero"><h1>Entraîne-toi là où tu perds des points</h1><p class="lead">Chargement…</p></div>
+      <div id="hero"><h1>Coach TOEIC</h1><p class="lead">Chargement…</p></div>
     </div>
   </header>
   <main class="band"><div class="wrap" id="main"></div></main>
-  <footer><div class="wrap" id="foot">Questions d'entraînement rédigées dans le style du TOEIC (Parties 2, 5 et 7). Les enregistrements de l'écoute sont produits par synthèse vocale neuronale (voix américaines et britanniques). Ta progression est enregistrée dans ce navigateur uniquement.</div></footer>
+  <footer><div class="wrap" id="foot">Questions d'entraînement rédigées dans le style du TOEIC (Parties 2 à 7). Lecture du score d'après les descripteurs officiels d'ETS. Les enregistrements de l'écoute sont produits par synthèse vocale neuronale (voix américaines et britanniques). Ta progression est enregistrée dans ce navigateur uniquement.</div></footer>
 </div>
 <script src="questions.js"></script>
+<script src="strategies.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
