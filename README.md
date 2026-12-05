@@ -12,4 +12,4 @@ Lancer en local : ouvrir `index.html` dans un navigateur.
 
 ## Audio de l'écoute
 
-Les questions d'écoute utilisent des enregistrements `audio/<id>.mp3`, produits avec la synthèse vocale neuronale Kokoro (voix américaines et britanniques, une voix pour la question et une autre pour les réponses). Après avoir ajouté ou modifié une question d'écoute, régénère les fichiers avec `outils/generer_audio.py` (instructions en tête du fichier). Si un fichier manque, le site se rabat sur la synthèse vocale du navigateur.
+Les questions d'écoute utilisent des enregistrements `audio/<id>.mp3`, au format de la Partie 2 du TOEIC : le narrateur annonce « Number N », un locuteur pose la question, un autre lit les réponses (A), (B), (C), avec des pauses comme à l'examen. Voix neuronales Kokoro (modèle complet), accents américain et britannique, volume normalisé. Après avoir ajouté ou modifié une question d'écoute, régénère les fichiers avec `outils/generer_audio.py` (instructions en tête du fichier). Si un fichier manque, le site se rabat sur la synthèse vocale du navigateur.
